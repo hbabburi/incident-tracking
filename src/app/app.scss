@@ -1,0 +1,4 @@
+.topbar { position: sticky; top: 0; z-index: 10; background: white; border-bottom: 1px solid #e7ebf2; }
+.brand { font-weight: 700; margin-left: 10px; }
+main { min-height: calc(100vh - 64px); }
+.active { color: #2457a7; }

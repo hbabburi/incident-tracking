@@ -1,0 +1,19 @@
+<section class="page narrow">
+ <a mat-button routerLink="/incidents">← Back to incidents</a><h1>{{isEdit?'Edit incident':'Create incident'}}</h1><p class="muted">Enter the incident information below.</p>
+ <p *ngIf="error" class="error">{{error}}</p><p *ngIf="loading">Loading incident...</p>
+ <mat-card *ngIf="!loading"><mat-card-content>
+  <form [formGroup]="form" (ngSubmit)="save()">
+   <mat-form-field appearance="outline" class="full-width"><mat-label>Incident title</mat-label><input matInput formControlName="title"><mat-error>Title is required (4–150 characters).</mat-error></mat-form-field>
+   <mat-form-field appearance="outline" class="full-width"><mat-label>Description</mat-label><textarea matInput rows="5" formControlName="description"></textarea><mat-error>Description is required (at least 8 characters).</mat-error></mat-form-field>
+   <div class="two">
+    <mat-form-field appearance="outline"><mat-label>Priority</mat-label><mat-select formControlName="priority"><mat-option value="Critical">Critical</mat-option><mat-option value="High">High</mat-option><mat-option value="Medium">Medium</mat-option><mat-option value="Low">Low</mat-option></mat-select></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Status</mat-label><mat-select formControlName="status"><mat-option value="Open">Open</mat-option><mat-option value="In Progress">In Progress</mat-option><mat-option value="Resolved">Resolved</mat-option><mat-option value="Closed">Closed</mat-option></mat-select></mat-form-field>
+   </div>
+   <div class="two">
+    <mat-form-field appearance="outline"><mat-label>Created by (user ID)</mat-label><input matInput type="number" formControlName="createdBy"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Assigned to (user ID)</mat-label><input matInput type="number" formControlName="assignedTo"></mat-form-field>
+   </div>
+   <div class="actions"><a mat-button routerLink="/incidents">Cancel</a><button mat-flat-button color="primary" type="submit" [disabled]="saving">{{saving?'Saving...':(isEdit?'Update incident':'Create incident')}}</button></div>
+  </form>
+ </mat-card-content></mat-card>
+</section>

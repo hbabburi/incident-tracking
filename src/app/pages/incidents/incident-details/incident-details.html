@@ -1,0 +1,7 @@
+<section class="page narrow"><a mat-button routerLink="/incidents">← Back to incidents</a><p *ngIf="loading">Loading...</p><p class="error" *ngIf="error">{{error}}</p>
+ <mat-card *ngIf="incident"><mat-card-content><div class="top"><span class="status-chip">#{{incident.incidentId}}</span><a mat-flat-button color="primary" [routerLink]="['/incidents',incident.incidentId,'edit']"><mat-icon>edit</mat-icon> Edit</a></div>
+ <h1>{{incident.title}}</h1><p class="muted">{{incident.description}}</p><div class="details">
+ <div><label>Priority</label><strong>{{incident.priority}}</strong></div><div><label>Status</label><strong>{{incident.status}}</strong></div>
+ <div><label>Created by</label><strong>{{incident.createdBy}}</strong></div><div><label>Assigned to</label><strong>{{incident.assignedTo ?? 'Unassigned'}}</strong></div>
+ <div><label>Created date</label><strong>{{incident.createdDate | date:'medium'}}</strong></div><div><label>Resolved date</label><strong>{{incident.resolvedDate ? (incident.resolvedDate | date:'medium') : '—'}}</strong></div>
+ </div></mat-card-content></mat-card></section>

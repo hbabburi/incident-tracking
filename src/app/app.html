@@ -1,0 +1,9 @@
+<mat-toolbar class="topbar">
+  <mat-icon>support_agent</mat-icon>
+  <span class="brand">IncidentDesk</span>
+  <span class="toolbar-spacer"></span>
+  <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
+  <a mat-button routerLink="/incidents" routerLinkActive="active">Incidents</a>
+  <a mat-flat-button color="primary" routerLink="/incidents/new"><mat-icon>add</mat-icon> New incident</a>
+</mat-toolbar>
+<main><router-outlet /></main>
