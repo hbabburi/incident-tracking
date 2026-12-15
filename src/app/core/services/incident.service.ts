@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Incident, IncidentPayload } from '../models/incident.model';
+import { Incident, IncidentPayload, IncidentUser } from '../models/incident.model';
 
 @Injectable({ providedIn: 'root' })
 export class IncidentService {
@@ -16,8 +16,13 @@ export class IncidentService {
   }
 
   getAllIncidents(): Observable<Incident[]> {
-    return this.http.get<any>(`${this.baseUrl}/getAllIncidents`)
+    return this.http.get<any>(`${this.baseUrl}/getAllIncidents`, { cache: 'no-cache' })
       .pipe(map(response => this.unwrap<Incident[]>(response) ?? []));
+  }
+
+  getAllUsers(): Observable<IncidentUser[]> {
+    return this.http.get<any>(`${this.baseUrl}/GetAllUsers`)
+      .pipe(map(response => this.unwrap<IncidentUser[]>(response) ?? []));
   }
 
   getIncidentById(id: number): Observable<Incident> {

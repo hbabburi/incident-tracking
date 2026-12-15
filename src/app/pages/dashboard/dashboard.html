@@ -3,9 +3,9 @@
     <div><p class="eyebrow">OVERVIEW</p><h1>Incident dashboard</h1><p class="muted">Monitor and manage reported incidents.</p></div>
     <a mat-flat-button color="primary" routerLink="/incidents/new"><mat-icon>add</mat-icon> Create incident</a>
   </div>
-  <p class="error" *ngIf="error">{{ error }}</p>
-  <p class="muted" *ngIf="loading">Loading dashboard...</p>
-  <div class="stats" *ngIf="!loading">
+  <p class="error" *ngIf="error">{{ error }} <button *ngIf="usingSampleData" mat-button type="button" (click)="loadIncidents()">Retry</button></p>
+  <p class="muted" *ngIf="loading">{{usingSampleData ? 'Loading live incidents; showing sample data.' : 'Loading dashboard...'}}</p>
+  <div class="stats" *ngIf="!loading || incidents.length>0">
     <mat-card><mat-card-content><div class="stat-label">Total incidents</div><div class="stat-value">{{ incidents.length }}</div><mat-icon>assignment</mat-icon></mat-card-content></mat-card>
     <mat-card><mat-card-content><div class="stat-label">Open</div><div class="stat-value">{{ openCount }}</div><mat-icon>error_outline</mat-icon></mat-card-content></mat-card>
     <mat-card><mat-card-content><div class="stat-label">In progress</div><div class="stat-value">{{ progressCount }}</div><mat-icon>pending_actions</mat-icon></mat-card-content></mat-card>
@@ -15,7 +15,7 @@
     <mat-card-header><mat-card-title>Recent incidents</mat-card-title><span class="toolbar-spacer"></span><a mat-button routerLink="/incidents">View all</a></mat-card-header>
     <mat-card-content>
       <div class="recent-row" *ngFor="let item of incidents.slice(0,5)">
-        <div><strong>{{ item.title }}</strong><div class="muted small">#{{ item.incidentId }} · {{ item.createdDate | date:'mediumDate' }}</div></div>
+        <div><strong>{{ item.title }}</strong><div class="muted small">#{{ item.incidentId }}</div></div>
         <span class="status-chip">{{ item.status }}</span>
       </div>
       <p class="muted" *ngIf="!loading && incidents.length===0">No incidents returned by the API.</p>
